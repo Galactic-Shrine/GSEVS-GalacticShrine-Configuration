@@ -14,6 +14,8 @@ Bibliothèque de configuration intégrée à GSEVS pour lire, écrire et analyse
 
 **Statut :** En transition vers plusieurs dépôts.
 
+**Crédit du projet :** ⋞Galactic-Shrine⋟.
+
 ## Documentation
 
 - [Historique des changements](CHANGELOG.fr.md)
@@ -22,7 +24,7 @@ Bibliothèque de configuration intégrée à GSEVS pour lire, écrire et analyse
 ## Contributeurs
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<table><tbody><tr><td align="center"><a href="https://github.com/GsKizuna"><img src="https://avatars.githubusercontent.com/u/2974534?v=4" width="80" alt="Damien James Ramon"><br><sub><b>Damien James Ramon</b></sub></a><br><span title="Code">💻</span></td></tr></tbody></table>
+<table><tbody><tr><td align="center"><a href="https://github.com/GsKizuna"><img src="https://avatars.githubusercontent.com/u/2974534?v=4" width="80" alt="GsKizuna"><br><sub><b>GsKizuna</b></sub></a><br><span title="Code">💻</span></td></tr></tbody></table>
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
 ## Licence
