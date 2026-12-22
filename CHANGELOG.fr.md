@@ -1,8 +1,18 @@
-# Historique des changements
+# Historique des changements · GalacticShrine.Configuration
 
-## Non publié
+[English](CHANGELOG.md) · **Français**
+
+## À venir
+
+## 2026-12-22 · Mise à jour des sources (1.2.0.132)
+
+Mise à jour des sources sur GitHub : [02d61823850f](https://github.com/Galactic-Shrine/GSEVS-GalacticShrine-Configuration/commit/02d61823850fb310efb72c53908dbad16611ffca). Ce n’est pas une release GitHub.
+
+### Modifié
 
 - Mise à jour de la configuration intégrée et de ses ressources depuis GSEVS Dev. Les intégrations spécialisées restent dans leurs propres modules.
+- Remplace la ressource chinoise générique par le chinois simplifié et le chinois traditionnel.
+- Regroupe la suite xUnit avec sa bibliothèque sous Tests, dans un projet séparé qui n’entre pas dans la DLL de production.
 
 ## Historique conservé
 
