@@ -67,7 +67,7 @@ namespace GalacticShrine.Configuration.Analyseur {
         return new Plage { Demarrage = Demarrage, Taille = Fin - Demarrage + 1 };
       }
 
-      public override string ToString() => string.Format(Resources.TamponDeChaineToString, Demarrage, Fin, Taille);
+      public override string ToString() => string.Format(Resources.DescriptionTamponChaine, Demarrage, Fin, Taille);
     }
     
     readonly static int CapaciteParDefaut = 256;

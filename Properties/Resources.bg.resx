@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <!-- 
     Microsoft ResX Schema 
     
@@ -59,52 +59,52 @@
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
-  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
-    <xsd:element name="root" msdata:IsDataSet="true">
-      <xsd:complexType>
-        <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" />
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string" />
-              <xsd:attribute name="type" type="xsd:string" />
-              <xsd:attribute name="mimetype" type="xsd:string" />
-              <xsd:attribute ref="xml:space" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string" />
-              <xsd:attribute name="name" type="xsd:string" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="data">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
-              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
-              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
-              <xsd:attribute ref="xml:space" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="resheader">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" />
-            </xsd:complexType>
-          </xsd:element>
-        </xsd:choice>
-      </xsd:complexType>
-    </xsd:element>
-  </xsd:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -117,40 +117,40 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="LeNomDeLaCleNePeutPasEtreVide" xml:space="preserve">
-    <value>Името на ключа не може да бъде празно!</value>
+  <data name="NomCleVide" xml:space="preserve">
+    <value>Името на ключа не може да бъде празно</value>
   </data>
-  <data name="LeNomDeLaSectionNePeutPasEtreVide" xml:space="preserve">
-    <value>Името на раздела не може да бъде празно!</value>
+  <data name="NomSectionVide" xml:space="preserve">
+    <value>Името на раздела не може да бъде празно</value>
   </data>
-  <data name="MessageExceptionErreurFormatIni" xml:space="preserve">
-    <value>Текстът не може да бъде обработен: '{ 0 }'. Моля, вижте опцията за конфигурация {1 }.{ 2}, за да игнорирате тази грешка.!</value>
+  <data name="FormatIniInvalide" xml:space="preserve">
+    <value>Текстът не може да бъде обработен: '{0}'. Моля, вижте опцията за конфигурация {1}.{2}, за да игнорирате тази грешка.</value>
   </data>
-  <data name="MessageExceptionDuplicationDeLaCle" xml:space="preserve">
-    <value>Дублиране на ключ '{0}', намерен в раздел '{1}!</value>
+  <data name="CleDupliquee" xml:space="preserve">
+    <value>Ключът '{0}' е дублиран в раздел '{1}'.</value>
   </data>
-  <data name="MessageExceptionErreurProprietesHorsSection" xml:space="preserve">
-    <value>Свойствата трябва да се съдържат в раздел. Моля, проверете опцията за конфигурация {0 }.{ 1}, за да игнорирате тази грешка.!</value>
+  <data name="ProprieteHorsSection" xml:space="preserve">
+    <value>Свойствата трябва да се съдържат в раздел. Моля, проверете опцията за конфигурация {0}.{1}, за да игнорирате тази грешка.</value>
   </data>
-  <data name="MessageExceptionErreurProprietesSansCle" xml:space="preserve">
-    <value>Имотът е намерен без ключ. Моля, проверете опцията за конфигурация {0 }.{ 1}, за да игнорирате тази грешка.!</value>
+  <data name="ProprieteSansCle" xml:space="preserve">
+    <value>Имотът е намерен без ключ. Моля, проверете опцията за конфигурация {0}.{1}, за да игнорирате тази грешка.</value>
   </data>
-  <data name="MessageExceptionErreurSectionDupliqueeAvecLeNom" xml:space="preserve">
-    <value>Дублиране на раздел с име „{ 0 }“. Моля, вижте опцията за конфигурация {1 }.{ 2}, за да игнорирате тази грешка.!</value>
+  <data name="SectionDupliquee" xml:space="preserve">
+    <value>Дублиране на раздел с име „{0}“. Моля, вижте опцията за конфигурация {1}.{2}, за да игнорирате тази грешка.</value>
   </data>
-  <data name="MessageExceptionErreurPasDeValeurDeSectionFermante" xml:space="preserve">
-    <value>Няма стойност на затварящия раздел. Моля, проверете опцията за конфигурация {0 }.{ 1}, за да игнорирате тази грешка.!</value>
+  <data name="DelimiteurFinSectionIntrouvable" xml:space="preserve">
+    <value>Разделителят за край на секцията не е намерен. Вижте опцията за конфигурация '{0}.{1}', за да игнорирате тази грешка.</value>
   </data>
-  <data name="TamponDeChaineToString" xml:space="preserve">
-    <value>[Стартиране: {0}, Край: {1} Размер: {2}]!</value>
+  <data name="DescriptionTamponChaine" xml:space="preserve">
+    <value>[Начало: {0}, Край: {1}, Размер: {2}]</value>
   </data>
-  <data name="FichierNonTrouve" xml:space="preserve">
-    <value>Файлът не е намерен.!</value>
+  <data name="FichierIntrouvable" xml:space="preserve">
+    <value>Файлът не е намерен.</value>
   </data>
-  <data name="MessageExceptionErreurAnalyse0" xml:space="preserve">
-    <value>при анализ на номера на линията!</value>
+  <data name="ContexteAnalyseLigne" xml:space="preserve">
+    <value>при анализ на номера на линията</value>
   </data>
-  <data name="MessageExceptionErreurAnalyse1" xml:space="preserve">
-    <value>със стойност!</value>
+  <data name="ContexteAnalyseValeur" xml:space="preserve">
+    <value>със стойност</value>
   </data>
 </root>

@@ -132,7 +132,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
 
       if(string.IsNullOrEmpty(value: Nom)) {
 
-        throw new ArgumentException(message: Resources.LeNomDeLaSectionNePeutPasEtreVide, paramName: nameof(Nom));
+        throw new ArgumentException(message: Resources.NomSectionVide, paramName: nameof(Nom));
       }
 
       Proprietes = new ProprieteCollection(RechercherComparer: RechercherComparer);

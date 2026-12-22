@@ -127,7 +127,7 @@ namespace GalacticShrine.Exceptions.Configuration {
      *   [EN] The inner exception that caused the error, if available.
      * </param>
      **/
-		public AnalyseException(string Message, uint NumeroDeLigne, string ContenuDeLigne, System.Exception ExceptionInterne) : base(message: $"{Message} {Resources.MessageExceptionErreurAnalyse0} {NumeroDeLigne} {Resources.MessageExceptionErreurAnalyse1} '{ContenuDeLigne}'", innerException: ExceptionInterne) {//Resources.MessageExceptionErreurAnalyse,
+		public AnalyseException(string Message, uint NumeroDeLigne, string ContenuDeLigne, System.Exception ExceptionInterne) : base(message: $"{Message} {Resources.ContexteAnalyseLigne} {NumeroDeLigne} {Resources.ContexteAnalyseValeur} '{ContenuDeLigne}'", innerException: ExceptionInterne) {//Resources.MessageExceptionErreurAnalyse,
 
       VersionLib = ObtenirLaVersionDeL_Assemblage();
       NumeroDeLaLigne = NumeroDeLigne;

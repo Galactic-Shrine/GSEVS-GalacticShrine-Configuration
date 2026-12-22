@@ -303,7 +303,7 @@ namespace GalacticShrine.Configuration {
     public DonneesIni Ouvrir(string FichierA_Ouvrir) {
 
       if(!VerifieSiExiste(Localisation: new FichierReference(Chemins: FichierA_Ouvrir)))
-        throw new ArgumentException(Resources.FichierNonTrouve);
+        throw new ArgumentException(Resources.FichierIntrouvable);
 
       string ChaineIni = LireToutLeTexte(Localisation: new FichierReference(Chemins: FichierA_Ouvrir));
 
@@ -380,7 +380,7 @@ namespace GalacticShrine.Configuration {
 
         throw new AnalyseException(
           Message: string.Format(
-            format: Resources.MessageExceptionErreurPasDeValeurDeSectionFermante, 
+            format: Resources.DelimiteurFinSectionIntrouvable, 
             arg0: nameof(Configuration), 
             arg1: nameof(Configuration.SauterLesLignesInvalides)
           ), 
@@ -420,7 +420,7 @@ namespace GalacticShrine.Configuration {
          
           throw new AnalyseException(
             Message: string.Format(
-              format: Resources.MessageExceptionErreurSectionDupliqueeAvecLeNom, 
+              format: Resources.SectionDupliquee, 
               arg0: NomDeLaSection, 
               arg1: nameof(Configuration), 
               arg2: nameof(Configuration.SauterLesLignesInvalides)
@@ -481,7 +481,7 @@ namespace GalacticShrine.Configuration {
 
         throw new AnalyseException(
           Message: string.Format(
-            format: Resources.MessageExceptionErreurProprietesSansCle, 
+            format: Resources.ProprieteSansCle, 
             arg0: nameof(Configuration),
             arg1: nameof(Configuration.SauterLesLignesInvalides)
           ), 
@@ -500,7 +500,7 @@ namespace GalacticShrine.Configuration {
 
           throw new AnalyseException(
             Message: string.Format(
-              format: Resources.MessageExceptionErreurProprietesHorsSection, 
+              format: Resources.ProprieteHorsSection, 
               arg0: nameof(Configuration), 
               arg1: nameof(Configuration.AutoriserLesClesSansSection)
             ), 
@@ -543,7 +543,7 @@ namespace GalacticShrine.Configuration {
              
           throw new AnalyseException(
             Message: string.Format(
-              format: Resources.MessageExceptionDuplicationDeLaCle, 
+              format: Resources.CleDupliquee, 
               arg0: Cle, 
               arg1: NomDeLaSection
             ), 
@@ -664,10 +664,10 @@ namespace GalacticShrine.Configuration {
 
       if(Configuration.SauterLesLignesInvalides)
         return;
-      //Resources.MessageExceptionErreurFormatIni,
+      //Resources.FormatIniInvalide,
       throw new AnalyseException(
         Message: string.Format(
-          format: Resources.MessageExceptionErreurFormatIni, 
+          format: Resources.FormatIniInvalide, 
           arg0: LigneActuelle, 
           arg1: nameof(Configuration), 
           arg2: nameof(Configuration.SauterLesLignesInvalides)

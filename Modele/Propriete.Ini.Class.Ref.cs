@@ -84,7 +84,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
     public Propriete(string Cle, string Valeur = "") {
 
       if(string.IsNullOrEmpty(value: Cle))         
-        throw new ArgumentException(message: Resources.LeNomDeLaCleNePeutPasEtreVide, paramName: nameof(Cle));
+        throw new ArgumentException(message: Resources.NomCleVide, paramName: nameof(Cle));
 
       this.Valeur = Valeur;
       this.Cle = Cle;
