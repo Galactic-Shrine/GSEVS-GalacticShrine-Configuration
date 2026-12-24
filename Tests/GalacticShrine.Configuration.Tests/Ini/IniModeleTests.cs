@@ -30,8 +30,8 @@ public sealed class IniModeleTests {
     var donnees = ini.Analyse("Globale=Oui\n[General]\nNom=Galactic\nVersion=1.0\n");
     Assert.Equal("Oui", donnees.ProprieteGlobales["Globale"]);
     Assert.True(donnees.Sections.Contient("General"));
-    Assert.Equal("Galactic", donnees["General"]["Nom"]);
-    Assert.Equal("1.0", donnees["General"]["Version"]);
+    Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
+    Assert.Equal("1.0", Assert.IsType<ProprieteCollection>(donnees["General"])["Version"]);
   }
 
   [Fact(DisplayName = "Ini | Avec Insensible ALa Casse | Autorise La Recherche Sans La Meme Casse")]
@@ -39,7 +39,7 @@ public sealed class IniModeleTests {
     var ini = new IniConfiguration();
     ini.Configuration.InsensibleA_LaCasse = true;
     var donnees = ini.Analyse("[General]\nNom=Galactic\n");
-    Assert.Equal("Galactic", donnees["general"]["nom"]);
+    Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(donnees["general"])["nom"]);
   }
 
   [Fact(DisplayName = "Ini | Avec Ligne Invalide Et Exception Desactivee | Expose Erreur")]
@@ -75,7 +75,7 @@ public sealed class IniModeleTests {
     Assert.True(collection.Contient("Nom"));
     Assert.Equal("Galactic", collection["Nom"]);
     collection["Nom"] = "Shrine";
-    Assert.Equal("Shrine", collection.RechercheParCle("Nom").Valeur);
+    Assert.Equal("Shrine", Assert.IsType<Propriete>(collection.RechercheParCle("Nom")).Valeur);
     Assert.True(collection.Effacer("Nom"));
     Assert.False(collection.Contient("Nom"));
   }
@@ -86,10 +86,10 @@ public sealed class IniModeleTests {
     cible.Ajouter("Nom", "Ancien");
     var source = new ProprieteCollection();
     source.Ajouter("Nom", "Nouveau");
-    source.RechercheParCle("Nom").Commentaire.Add("Commentaire");
+    Assert.IsType<Propriete>(source.RechercheParCle("Nom")).Commentaire.Add("Commentaire");
     cible.Fusionner(source);
     Assert.Equal("Nouveau", cible["Nom"]);
-    Assert.Contains("Commentaire", cible.RechercheParCle("Nom").Commentaire);
+    Assert.Contains("Commentaire", Assert.IsType<Propriete>(cible.RechercheParCle("Nom")).Commentaire);
   }
 
   [Fact(DisplayName = "Section | Constructeur Et Effacer | Fonctionnent")]
@@ -102,6 +102,22 @@ public sealed class IniModeleTests {
     Assert.Equal(1, section.Proprietes.Compter);
     section.Effacer(Effacement.Proprietes);
     Assert.Equal(0, section.Proprietes.Compter);
+  }
+
+  /**
+   * <summary>
+   *   [EN] Verifies that consecutive section clones retain case-insensitive lookup.
+   *   [FR] Vérifie que les copies successives d’une section gardent la recherche insensible à la casse.
+   * </summary>
+   **/
+  [Fact(DisplayName = "Section | Clones Successifs | Conservent Le Comparateur")]
+  public void Section_ClonesSuccessifs_ConserventLeComparateur() {
+    var Original = new Section("General", StringComparer.OrdinalIgnoreCase);
+    Original.Proprietes.Ajouter("Nom", "Galactic");
+
+    Section Copie = Original.CloneEnProfondeur().CloneEnProfondeur();
+
+    Assert.Equal("Galactic", Copie.Proprietes["nom"]);
   }
 
   [Fact(DisplayName = "Section Collection | Ajouter Rechercher Effacer | Fonctionne")]
@@ -118,9 +134,9 @@ public sealed class IniModeleTests {
   [Fact(DisplayName = "Donnees Ini | Indexeur | Peut Creer Une Section")]
   public void DonneesIni_Indexeur_PeutCreerUneSection() {
     var donnees = new DonneesIni { CreerDesSectionsSilsNexistentPas = true };
-    donnees["General"]["Nom"] = "Galactic";
+    Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"] = "Galactic";
     Assert.True(donnees.Sections.Contient("General"));
-    Assert.Equal("Galactic", donnees["General"]["Nom"]);
+    Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
   }
 
   [Fact(DisplayName = "Donnees Ini | Fusionner | Fusionne Globales Et Sections")]
@@ -129,20 +145,20 @@ public sealed class IniModeleTests {
     cible.ProprieteGlobales.Ajouter("Global", "A");
     var source = new DonneesIni { CreerDesSectionsSilsNexistentPas = true };
     source.ProprieteGlobales.Ajouter("Global", "B");
-    source["General"]["Nom"] = "Galactic";
+    Assert.IsType<ProprieteCollection>(source["General"])["Nom"] = "Galactic";
     cible.Fusionner(source);
     Assert.Equal("B", cible.ProprieteGlobales["Global"]);
-    Assert.Equal("Galactic", cible["General"]["Nom"]);
+    Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(cible["General"])["Nom"]);
   }
 
   [Fact(DisplayName = "Donnees Ini | Clone En Profondeur | Ne Partage Pas Les Collections")]
   public void DonneesIni_CloneEnProfondeur_NePartagePasLesCollections() {
     var donnees = new DonneesIni { CreerDesSectionsSilsNexistentPas = true };
-    donnees["General"]["Nom"] = "Original";
+    Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"] = "Original";
     var clone = donnees.CloneEnProfondeur();
-    clone["General"]["Nom"] = "Clone";
-    Assert.Equal("Original", donnees["General"]["Nom"]);
-    Assert.Equal("Clone", clone["General"]["Nom"]);
+    Assert.IsType<ProprieteCollection>(clone["General"])["Nom"] = "Clone";
+    Assert.Equal("Original", Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
+    Assert.Equal("Clone", Assert.IsType<ProprieteCollection>(clone["General"])["Nom"]);
   }
 
   [Fact(DisplayName = "Schema Ini | Valeurs Vides | Retombent Sur Les Valeurs Par Defaut")]

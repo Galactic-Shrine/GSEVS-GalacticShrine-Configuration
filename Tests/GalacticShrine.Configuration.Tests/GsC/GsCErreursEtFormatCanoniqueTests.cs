@@ -43,9 +43,9 @@ public sealed class GsCErreursEtFormatCanoniqueTests {
 
     Assert.False(resultat.EstValide);
     Assert.Single(resultat.Erreurs);
-    Assert.Equal(CodeErreurGsC.ValeurAttendue, resultat.PremiereErreur.Code);
-    Assert.Equal(1, resultat.PremiereErreur.Ligne);
-    Assert.Equal("Nom ~> ;", resultat.PremiereErreur.Extrait);
+    Assert.Equal(CodeErreurGsC.ValeurAttendue, Assert.IsType<ErreurGsC>(resultat.PremiereErreur).Code);
+    Assert.Equal(1, Assert.IsType<ErreurGsC>(resultat.PremiereErreur).Ligne);
+    Assert.Equal("Nom ~> ;", Assert.IsType<ErreurGsC>(resultat.PremiereErreur).Extrait);
   }
 
   [Fact(DisplayName = "GsC | Format Canonique | Produit LF Indentation Et Texte Relisible")]
@@ -110,7 +110,7 @@ public sealed class GsCErreursEtFormatCanoniqueTests {
 
     Assert.Empty(donnees.Sections);
     Assert.False(resultat.EstValide);
-    Assert.Equal(CodeErreurGsC.ValeurAttendue, resultat.PremiereErreur.Code);
+    Assert.Equal(CodeErreurGsC.ValeurAttendue, Assert.IsType<ErreurGsC>(resultat.PremiereErreur).Code);
   }
 
 }

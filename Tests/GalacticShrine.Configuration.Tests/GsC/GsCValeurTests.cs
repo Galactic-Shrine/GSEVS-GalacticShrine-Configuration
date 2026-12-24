@@ -20,6 +20,21 @@ namespace GalacticShrine.Configuration.Tests.GsC;
 
 public sealed class GsCValeurTests {
 
+  /**
+   * <summary>
+   *   [EN] Verifies that converting an absent GsC value returns no structure.
+   *   [FR] Vérifie que convertir une valeur GsC absente ne renvoie aucune structure.
+   * </summary>
+   **/
+  [Fact(DisplayName = "Valeur GsC | Nul | Les conversions structurées retournent null")]
+  public void ValeurGsC_Nul_ConversionsStructureesRetournentNull() {
+    ValeurGsC Valeur = ValeurGsC.Nul;
+
+    Assert.Null(Valeur.EnListe());
+    Assert.Null(Valeur.EnTableau());
+    Assert.Null(Valeur.EnObjet());
+  }
+
   [Fact(DisplayName = "GsC Valeurs | Chaines | Supporte Guillemets Simples Doubles Et Echappements")]
   public void GsCValeurs_Chaines_SupporteGuillemetsSimplesDoublesEtEchappements() {
     var configuration = new GsCConfiguration();
@@ -94,8 +109,8 @@ Langues ~> {};
 Resolution ~> [];
 """);
 
-    Assert.Empty(donnees["Application"]["Langues"].Liste);
-    Assert.Empty(donnees["Application"]["Resolution"].Tableau);
+    Assert.Empty(Assert.IsType<ListeGsC>(donnees["Application"]["Langues"].Liste));
+    Assert.Empty(Assert.IsType<TableauGsC>(donnees["Application"]["Resolution"].Tableau));
   }
 
   [Fact(DisplayName = "GsC Valeurs | Collections Imbriquees | Lit Listes Tableaux Et Objets")]

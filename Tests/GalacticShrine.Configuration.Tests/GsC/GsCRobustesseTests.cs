@@ -138,7 +138,7 @@ Fenetre ~> <
     Assert.Equal("Fenêtre \"Principale\"", relu["Application"]["Fenetre"]["Titre"].Chaine);
     Assert.Equal(720, relu["Application"]["Fenetre"]["Taille"][1].Entier);
     Assert.True(relu["Application"]["Fenetre"]["Options"]["Redimensionnable"].Booleen);
-    Assert.Equal(0.95m, relu["Application"]["Fenetre"]["Options"].Objet.ObtenirValeur("Opacite").Decimal);
+    Assert.Equal(0.95m, Assert.IsType<ObjetGsC>(relu["Application"]["Fenetre"]["Options"].Objet).ObtenirValeur("Opacite").Decimal);
   }
 
   [Fact(DisplayName = "GsC Robustesse | Round Trip | Conserve Sections Et Cles Quotees")]
@@ -215,8 +215,8 @@ Fenetre ~> <
     string texte = configuration.Formater(donnees);
     DonneesGsC relu = configuration.Analyse(texte);
 
-    Assert.Empty(donnees.ProprieteGlobales.ObtenirValeur("Options").Objet.Proprietes);
-    Assert.Empty(relu.ProprieteGlobales.ObtenirValeur("Options").Objet.Proprietes);
+    Assert.Empty(Assert.IsType<ObjetGsC>(donnees.ProprieteGlobales.ObtenirValeur("Options").Objet).Proprietes);
+    Assert.Empty(Assert.IsType<ObjetGsC>(relu.ProprieteGlobales.ObtenirValeur("Options").Objet).Proprietes);
   }
 
   [Fact(DisplayName = "GsC Robustesse | Echappements | Supporte Retour Chariot Et Apostrophe")]

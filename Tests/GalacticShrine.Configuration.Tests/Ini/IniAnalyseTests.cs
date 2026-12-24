@@ -35,7 +35,7 @@ public sealed class IniAnalyseTests {
       var ini = new IniConfiguration();
       DonneesIni donnees = ini.Ouvrir(chemin);
 
-      Assert.Equal("Galactic", donnees["General"]["Nom"]);
+      Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
     }
     finally {
       if(Directory.Exists(repertoire)) {
@@ -50,9 +50,9 @@ public sealed class IniAnalyseTests {
 
     DonneesIni donnees = ini.Analyse("; Commentaire section\n[General]\n; Commentaire propriete\nNom=Galactic\n");
 
-    Section section = donnees.Sections.RechercheParNom("General");
+    Section section = Assert.IsType<Section>(donnees.Sections.RechercheParNom("General"));
     Assert.Contains("Commentaire section", section.Commentaire);
-    Assert.Contains("Commentaire propriete", section.Proprietes.RechercheParCle("Nom").Commentaire);
+    Assert.Contains("Commentaire propriete", Assert.IsType<Propriete>(section.Proprietes.RechercheParCle("Nom")).Commentaire);
   }
 
   [Fact(DisplayName = "Ini | Avec Analyse Commentaires Desactivee | Ne Stocke Pas Les Commentaires")]
@@ -62,9 +62,9 @@ public sealed class IniAnalyseTests {
 
     DonneesIni donnees = ini.Analyse("; Commentaire section\n[General]\n; Commentaire propriete\nNom=Galactic\n");
 
-    Section section = donnees.Sections.RechercheParNom("General");
+    Section section = Assert.IsType<Section>(donnees.Sections.RechercheParNom("General"));
     Assert.Empty(section.Commentaire);
-    Assert.Empty(section.Proprietes.RechercheParCle("Nom").Commentaire);
+    Assert.Empty(Assert.IsType<Propriete>(section.Proprietes.RechercheParCle("Nom")).Commentaire);
   }
 
   [Fact(DisplayName = "Ini | Avec Section Dupliquee Et Configuration Par Defaut | Leve Analyse Exception")]
@@ -82,8 +82,8 @@ public sealed class IniAnalyseTests {
     DonneesIni donnees = ini.Analyse("[General]\nNom=A\n[General]\nVersion=1.0\n");
 
     Assert.Equal(1, donnees.Sections.Compter);
-    Assert.Equal("A", donnees["General"]["Nom"]);
-    Assert.Equal("1.0", donnees["General"]["Version"]);
+    Assert.Equal("A", Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
+    Assert.Equal("1.0", Assert.IsType<ProprieteCollection>(donnees["General"])["Version"]);
   }
 
   [Fact(DisplayName = "Ini | Avec Cle Sans Section Interdite | Leve Analyse Exception")]
@@ -102,7 +102,7 @@ public sealed class IniAnalyseTests {
     DonneesIni donnees = ini.Analyse("[General]\nLigneSansAffectation\nNom=Galactic\n");
 
     Assert.False(ini.A_DesErreurs);
-    Assert.Equal("Galactic", donnees["General"]["Nom"]);
+    Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
   }
 
   [Theory(DisplayName = "Ini | Avec Propriete Dupliquee | Respecte Le Comportement Configure")]
@@ -115,7 +115,7 @@ public sealed class IniAnalyseTests {
 
     DonneesIni donnees = ini.Analyse("[General]\nNom=A\nNom=B\n");
 
-    Assert.Equal(valeurAttendue, donnees["General"]["Nom"]);
+    Assert.Equal(valeurAttendue, Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
   }
 
   [Fact(DisplayName = "Ini | Avec Propriete Dupliquee Et Configuration Par Defaut | Leve Analyse Exception")]
@@ -155,9 +155,9 @@ public sealed class IniAnalyseTests {
   public void DonneesIniInsensibleALaCasse_RechercheSectionsEtProprietesSansRespecterLaCasse() {
     var donnees = new DonneesIniInsensibleA_LaCasse { CreerDesSectionsSilsNexistentPas = true };
 
-    donnees["General"]["Nom"] = "Galactic";
+    Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"] = "Galactic";
 
-    Assert.Equal("Galactic", donnees["general"]["nom"]);
+    Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(donnees["general"])["nom"]);
     Assert.True(donnees.Sections.Contient("GENERAL"));
   }
 
@@ -165,15 +165,15 @@ public sealed class IniAnalyseTests {
   public void DonneesIni_EffacerCommentaires_EffaceUniquementLesCommentaires() {
     var donnees = new DonneesIni { CreerDesSectionsSilsNexistentPas = true };
     donnees.ProprieteGlobales.Ajouter("Global", "Oui");
-    donnees.ProprieteGlobales.RechercheParCle("Global").Commentaire.Add("Commentaire global");
-    donnees["General"]["Nom"] = "Galactic";
-    donnees.Sections.RechercheParNom("General").Commentaire.Add("Commentaire section");
+    Assert.IsType<Propriete>(donnees.ProprieteGlobales.RechercheParCle("Global")).Commentaire.Add("Commentaire global");
+    Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"] = "Galactic";
+    Assert.IsType<Section>(donnees.Sections.RechercheParNom("General")).Commentaire.Add("Commentaire section");
 
     donnees.Effacer(Effacement.Commentaires);
 
     Assert.Equal("Oui", donnees.ProprieteGlobales["Global"]);
-    Assert.Equal("Galactic", donnees["General"]["Nom"]);
-    Assert.Empty(donnees.ProprieteGlobales.RechercheParCle("Global").Commentaire);
-    Assert.Empty(donnees.Sections.RechercheParNom("General").Commentaire);
+    Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
+    Assert.Empty(Assert.IsType<Propriete>(donnees.ProprieteGlobales.RechercheParCle("Global")).Commentaire);
+    Assert.Empty(Assert.IsType<Section>(donnees.Sections.RechercheParNom("General")).Commentaire);
   }
 }

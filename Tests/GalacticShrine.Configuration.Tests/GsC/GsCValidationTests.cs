@@ -58,8 +58,8 @@ Version ~> "1";
     ResultatValidationGsC resultat = configuration.Valider(donnees, schema);
 
     Assert.False(resultat.EstValide);
-    Assert.Equal(ValidateurGsC.CodeTypeInvalide, resultat.PremiereErreur.Code);
-    Assert.Equal(TypeValeurGsC.Entier, resultat.PremiereErreur.TypeAttendu);
-    Assert.Equal(TypeValeurGsC.Chaine, resultat.PremiereErreur.TypeActuel);
+    Assert.Equal(ValidateurGsC.CodeTypeInvalide, Assert.IsType<ErreurValidationGsC>(resultat.PremiereErreur).Code);
+    Assert.Equal(TypeValeurGsC.Entier, Assert.IsType<ErreurValidationGsC>(resultat.PremiereErreur).TypeAttendu);
+    Assert.Equal(TypeValeurGsC.Chaine, Assert.IsType<ErreurValidationGsC>(resultat.PremiereErreur).TypeActuel);
   }
 }

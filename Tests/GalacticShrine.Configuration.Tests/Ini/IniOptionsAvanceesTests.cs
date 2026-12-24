@@ -38,8 +38,8 @@ public sealed class IniOptionsAvanceesTests {
 
     DonneesIni donnees = ini.Analyse("[General]\n Nom = Valeur \n");
 
-    Assert.Equal(" Valeur ", donnees["General"][" Nom "]);
-    Assert.Null(donnees["General"]["Nom"]);
+    Assert.Equal(" Valeur ", Assert.IsType<ProprieteCollection>(donnees["General"])[" Nom "]);
+    Assert.Null(Assert.IsType<ProprieteCollection>(donnees["General"])["Nom"]);
   }
 
   [Fact(DisplayName = "Ini | Avec Habillage Sections False | Conserve Les Espaces Dans Le Nom De Section")]
@@ -51,7 +51,7 @@ public sealed class IniOptionsAvanceesTests {
 
     Assert.True(donnees.Sections.Contient(" General "));
     Assert.False(donnees.Sections.Contient("General"));
-    Assert.Equal("Galactic", donnees[" General "]["Nom"]);
+    Assert.Equal("Galactic", Assert.IsType<ProprieteCollection>(donnees[" General "])["Nom"]);
   }
 
   [Fact(DisplayName = "Ini | Avec Habillage Commentaires False | Conserve Les Espaces Apres Le Delimiteur")]
@@ -61,7 +61,7 @@ public sealed class IniOptionsAvanceesTests {
 
     DonneesIni donnees = ini.Analyse(";  Commentaire\n[General]\nNom=Galactic\n");
 
-    Section section = donnees.Sections.RechercheParNom("General");
+    Section section = Assert.IsType<Section>(donnees.Sections.RechercheParNom("General"));
     Assert.Contains("  Commentaire", section.Commentaire);
     Assert.DoesNotContain("Commentaire", section.Commentaire);
   }

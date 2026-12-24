@@ -45,11 +45,11 @@ Fenetre ~> <
     SectionGsC section = donnees.ObtenirSection("Application");
     Assert.Equal("Galactic-Shrine", section.ObtenirValeur("Nom").EnChaine());
     Assert.Equal("Sombre", section.ObtenirValeur("Theme").EnChaine());
-    Assert.Equal(2, section.ObtenirValeur("Langues").EnListe().Count);
-    Assert.Equal(2, section.ObtenirValeur("Resolution").EnTableau().Count);
-    Assert.Equal(1920, section.ObtenirValeur("Resolution").EnTableau()[0].EnEntier());
-    Assert.Equal(1280, section.ObtenirValeur("Fenetre").EnObjet().ObtenirValeur("Largeur").EnEntier());
-    Assert.False(section.ObtenirValeur("Fenetre").EnObjet().ObtenirValeur("PleinEcran").EnBooleen());
+    Assert.Equal(2, Assert.IsType<ListeGsC>(section.ObtenirValeur("Langues").EnListe()).Count);
+    Assert.Equal(2, Assert.IsType<TableauGsC>(section.ObtenirValeur("Resolution").EnTableau()).Count);
+    Assert.Equal(1920, Assert.IsType<TableauGsC>(section.ObtenirValeur("Resolution").EnTableau())[0].EnEntier());
+    Assert.Equal(1280, Assert.IsType<ObjetGsC>(section.ObtenirValeur("Fenetre").EnObjet()).ObtenirValeur("Largeur").EnEntier());
+    Assert.False(Assert.IsType<ObjetGsC>(section.ObtenirValeur("Fenetre").EnObjet()).ObtenirValeur("PleinEcran").EnBooleen());
   }
 
   [Fact(DisplayName = "GsC | Analyse TextReader | Lit Le Contenu")]
@@ -192,7 +192,7 @@ Fenetre ~> <
 
     Assert.True(donnees.ContientSection("application"));
     Assert.Equal("Galactic-Shrine", donnees["application"].ObtenirValeur("nom").EnChaine());
-    Assert.Equal(1280, donnees["APPLICATION"].ObtenirValeur("FENETRE").EnObjet().ObtenirValeur("largeur").EnEntier());
+    Assert.Equal(1280, Assert.IsType<ObjetGsC>(donnees["APPLICATION"].ObtenirValeur("FENETRE").EnObjet()).ObtenirValeur("largeur").EnEntier());
   }
 
   [Fact(DisplayName = "GsC | Analyse | Refuse Ancienne Syntaxe Objet Avec Section")]
