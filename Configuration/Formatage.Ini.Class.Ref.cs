@@ -21,19 +21,9 @@ namespace GalacticShrine.Configuration.Configuration {
 
   internal class FormatageIni : ClonableInterface<FormatageIni> {
 
-    private uint NombreEspaceEntreLaCleEtAffectation;
+    public string EspaceEntreLaCleEtAffectation { get; private set; } = " ";
 
-    private uint NombreEspaceEntreAffectationEtLaValeur;
-
-    public FormatageIni() {
-
-      NombreEspacesEntreLaCleEtAffectation = 1;
-      NombreEspacesEntreAffectationEtLaValeur = 1;
-    }
-
-    public string EspaceEntreLaCleEtAffectation { get; private set; }
-
-    public string EspaceEntreAffectationEtLaValeur { get; private set; }
+    public string EspaceEntreAffectationEtLaValeur { get; private set; } = " ";
 
     public bool NouvelleLigneAvantLaSection { get; set; } = false;
 
@@ -62,22 +52,14 @@ namespace GalacticShrine.Configuration.Configuration {
 
     public uint NombreEspacesEntreLaCleEtAffectation {
 
-      set {
-
-        NombreEspaceEntreLaCleEtAffectation = value;
-        EspaceEntreLaCleEtAffectation       = new string(' ', (int)value);
-      }
+      set => EspaceEntreLaCleEtAffectation = new string(' ', (int)value);
     }
 
     public uint NombreEspacesEntreAffectationEtLaValeur {
 
-      set {
-
-        NombreEspaceEntreAffectationEtLaValeur = value;
-        EspaceEntreAffectationEtLaValeur       = new string(' ', (int)value);
-      }
+      set => EspaceEntreAffectationEtLaValeur = new string(' ', (int)value);
     }
 
-    public FormatageIni CloneEnProfondeur() => MemberwiseClone() as FormatageIni;
+    public FormatageIni CloneEnProfondeur() => (FormatageIni)MemberwiseClone();
   }
 }

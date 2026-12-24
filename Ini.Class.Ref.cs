@@ -36,7 +36,7 @@ namespace GalacticShrine.Configuration {
     *   [EN] Schema that defines the structure of the ini file to be analyzed.
     * </summary>
     **/
-    private SchemaIni SchemaInstance;
+    private SchemaIni? SchemaInstance;
 
     public SchemaIni Schema {
 
@@ -64,7 +64,7 @@ namespace GalacticShrine.Configuration {
      *   [EN] Temp list of comments
      * </summary>
      **/
-    List<string> ListeDeCommentairesActuelleTemporaire;
+    List<string>? ListeDeCommentairesActuelleTemporaire;
 
     uint NumeroDeLaLigneEnCours;
 
@@ -74,7 +74,7 @@ namespace GalacticShrine.Configuration {
      *   [EN] Temporary variable with the name of the section being processed
      * </summary>
      **/
-    string NomDeLaSectionActuelle;
+    string? NomDeLaSectionActuelle;
 
     /**
      * <summary>
@@ -255,13 +255,13 @@ namespace GalacticShrine.Configuration {
          **/
         if(Configuration.AnalyseDesCommentaires && ListeDeCommentairesActuelleTemp.Count > 0) {
 
-          if(DonneesIni.Sections.Compter > 0) {
+          if(DonneesIni.Sections.Compter > 0 && NomDeLaSectionActuelle is { } NomSection) {
 
             /**
              * [FR] Vérifier s'il y a effectivement des sections dans le fichier
              * [EN] Check if there are sections in the file
              **/
-            DonneesIni.Sections.RechercheParNom(NomDeLaSection: NomDeLaSectionActuelle).Commentaire.AddRange(collection: ListeDeCommentairesActuelleTemp);
+            DonneesIni.Sections.RechercheParNom(NomDeLaSection: NomSection)?.Commentaire.AddRange(collection: ListeDeCommentairesActuelleTemp);
           }
           else if(DonneesIni.ProprieteGlobales.Compter > 0) {
 
@@ -269,7 +269,7 @@ namespace GalacticShrine.Configuration {
              * [FR] Pas de sections, mettre le commentaire dans la dernière paire clé-valeur mais seulement si le fichier ini contient au moins une paire clé-valeur.
              * [EN] No sections, put the comment in the last key-value pair, but only if the ini file contains at least one key-value pair.
              **/
-            DonneesIni.ProprieteGlobales.ObtenirLeDernier().Commentaire.AddRange(collection: ListeDeCommentairesActuelleTemp);
+            DonneesIni.ProprieteGlobales.ObtenirLeDernier()?.Commentaire.AddRange(collection: ListeDeCommentairesActuelleTemp);
           }
 
           ListeDeCommentairesActuelleTemp.Clear();
@@ -444,7 +444,7 @@ namespace GalacticShrine.Configuration {
       if(Configuration.AnalyseDesCommentaires) {
 
         Donnees.Sections.RechercheParNom(NomDeLaSection: NomDeLaSection)
-          .Commentaire.AddRange(collection: ListeDeCommentairesActuelleTemp);
+          ?.Commentaire.AddRange(collection: ListeDeCommentairesActuelleTemp);
         ListeDeCommentairesActuelleTemp.Clear();
       }
 
@@ -518,10 +518,12 @@ namespace GalacticShrine.Configuration {
       }
       else {
 
+        Section SectionActuelle = Donnees.Sections.RechercheParNom(NomDeLaSectionActuelle)
+          ?? throw new InvalidOperationException($"La section INI '{NomDeLaSectionActuelle}' est introuvable.");
         AjouterUneCleA_LaCollectionDeValeursDeCle(
           Cle: Cle.ToString(), 
           Valeur: Valeur.ToString(), 
-          CollectionDeDonneesDeCles: Donnees.Sections.RechercheParNom(NomDeLaSectionActuelle).Proprietes, 
+          CollectionDeDonneesDeCles: SectionActuelle.Proprietes, 
           NomDeLaSection: NomDeLaSectionActuelle
         );
       }
@@ -630,7 +632,10 @@ namespace GalacticShrine.Configuration {
 
       if(Configuration.AnalyseDesCommentaires) {
 
-        CollectionDeDonneesDeCles.RechercheParCle(NomDeLaCle: Cle).Commentaire = ListeDeCommentairesActuelleTemp;
+        if(CollectionDeDonneesDeCles.RechercheParCle(NomDeLaCle: Cle) is { } Propriete) {
+
+          Propriete.Commentaire = ListeDeCommentairesActuelleTemp;
+        }
         ListeDeCommentairesActuelleTemp.Clear();
       }
     }

@@ -34,9 +34,9 @@ namespace GalacticShrine.Configuration.Analyseur.GsC {
 
     public Collection<ErreurGsC> Erreurs { get; }
 
-    public ErreurGsC PremiereErreur => Erreurs.FirstOrDefault();
+    public ErreurGsC? PremiereErreur => Erreurs.FirstOrDefault();
 
-    public ResultatAnalyseGsC(DonneesGsC Donnees, IEnumerable<ErreurGsC> Erreurs = null) {
+    public ResultatAnalyseGsC(DonneesGsC Donnees, IEnumerable<ErreurGsC>? Erreurs = null) {
 
       this.Donnees = Donnees;
       this.Erreurs = new Collection<ErreurGsC>(list: (Erreurs ?? Enumerable.Empty<ErreurGsC>()).ToList());

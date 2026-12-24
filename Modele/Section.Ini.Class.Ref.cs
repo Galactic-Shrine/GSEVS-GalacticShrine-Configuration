@@ -43,7 +43,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
      *   [EN] List of comment lines associated with this property.
      * </summary>
      **/
-    private List<string> Commentaires;
+    private List<string>? Commentaires;
 
 		/**
      * <summary>
@@ -136,7 +136,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
       }
 
       Proprietes = new ProprieteCollection(RechercherComparer: RechercherComparer);
-      this.Nom = Nom;
+      Noms = Nom;
     }
 
     /**
@@ -157,12 +157,12 @@ namespace GalacticShrine.Modele.Configuration.Ini {
      *   [EN] Search comparer.
      * </param>
      **/
-    public Section(Section SectionInstance, IEqualityComparer<string> RechercherComparer = null) {
+    public Section(Section SectionInstance, IEqualityComparer<string>? RechercherComparer = null) {
 
-      Nom = SectionInstance.Nom;
+      Noms = SectionInstance.Nom;
       Commentaire = SectionInstance.Commentaire;
-      Proprietes = new ProprieteCollection(ProprieteCollectionInstance: SectionInstance.Proprietes, RechercherComparer: RechercherComparer ?? SectionInstance.RechercherComparer);
-      this.RechercherComparer = RechercherComparer;
+      this.RechercherComparer = RechercherComparer ?? SectionInstance.RechercherComparer;
+      Proprietes = new ProprieteCollection(ProprieteCollectionInstance: SectionInstance.Proprietes, RechercherComparer: this.RechercherComparer);
     }
 
         /**

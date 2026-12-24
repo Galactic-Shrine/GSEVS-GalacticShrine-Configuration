@@ -4,6 +4,13 @@
 
 ## À venir
 
+## [1.2.1] - 2026-12-24
+
+### Corrigé
+
+- Correction des contrats de nullabilité dans les analyseurs, modèles INI/GsC, la validation et le chiffrement.
+- Build 1.2.1.137.
+
 ## 2026-12-22 · Mise à jour des sources (1.2.0.132)
 
 Mise à jour des sources sur GitHub : [02d61823850f](https://github.com/Galactic-Shrine/GSEVS-GalacticShrine-Configuration/commit/02d61823850fb310efb72c53908dbad16611ffca). Ce n’est pas une release GitHub.

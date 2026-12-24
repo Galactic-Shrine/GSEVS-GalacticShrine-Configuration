@@ -139,7 +139,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *        or null to use the source instance's comparer or the default comparer (Ordinal).
      * </param>
      **/
-		public SectionGsC(SectionGsC SectionGsCInstance, IEqualityComparer<string> RechercherComparer = null) 
+		public SectionGsC(SectionGsC SectionGsCInstance, IEqualityComparer<string>? RechercherComparer = null) 
       : base(
           ObjetGsCInstance: SectionGsCInstance, 
           RechercherComparer: RechercherComparer ?? SectionGsCInstance.RechercherComparer ?? StringComparer.Ordinal
@@ -178,7 +178,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
         throw new ArgumentNullException(paramName: nameof(Section));
       }
 
-      if(SousSectionsParNom.TryGetValue(key: Section.Nom, value: out SectionGsC sectionExistante)) {
+      if(SousSectionsParNom.TryGetValue(key: Section.Nom, value: out SectionGsC? sectionExistante)) {
 
         if(!Remplacer) {
 
@@ -223,10 +223,12 @@ namespace GalacticShrine.Modele.Configuration.GsC {
 
       for(int i = index; i < chemins.Length; i++) {
 
-        if(!sectionActuelle.SousSectionsParNom.TryGetValue(key: chemins[i], value: out sectionActuelle)) {
+        if(!sectionActuelle.SousSectionsParNom.TryGetValue(key: chemins[i], value: out SectionGsC? SectionTrouvee)) {
 
           return false;
         }
+
+        sectionActuelle = SectionTrouvee;
       }
 
       return true;

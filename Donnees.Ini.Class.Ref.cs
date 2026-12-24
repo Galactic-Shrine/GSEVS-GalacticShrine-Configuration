@@ -36,7 +36,7 @@ namespace GalacticShrine.Configuration {
      *   [EN] See property <see cref="Configuration"/> for more information. 
      * </summary>
      **/
-    private AnalyseurIni Configurations;
+    private AnalyseurIni? Configurations;
 
     /**
      * <summary>
@@ -76,7 +76,7 @@ namespace GalacticShrine.Configuration {
      *   [EN] Gets the <see cref="GalacticShrine.Modele.Configuration.Ini.ProprieteCollection"/> instance with the specified section name.
      * </summary>
      **/
-    public ProprieteCollection this[string sectionName] {
+    public ProprieteCollection? this[string sectionName] {
 
       get {
 

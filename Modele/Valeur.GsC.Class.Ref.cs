@@ -42,7 +42,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] The typed value of the GsC configuration.
      * </summary>
      **/
-		public object Valeur { get; }
+		public object? Valeur { get; }
 
 		/**
      * <summary>
@@ -66,7 +66,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] The typed value of the GsC configuration.
      * </param>
      **/
-		public ValeurGsC(TypeValeurGsC Type, object Valeur) {
+		public ValeurGsC(TypeValeurGsC Type, object? Valeur) {
 
       this.Type = Type;
       this.Valeur = Valeur;
@@ -110,7 +110,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] Gets the value of the GsC configuration converted to a list of GsC values.
      * </summary>
      **/
-		public ListeGsC Liste => EnListe();
+		public ListeGsC? Liste => EnListe();
 
 		/**
      * <summary>
@@ -118,7 +118,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] Gets the value of the GsC configuration converted to an array of GsC values.
      * </summary>
      **/
-		public TableauGsC Tableau => EnTableau();
+		public TableauGsC? Tableau => EnTableau();
 
 		/**
      * <summary>
@@ -126,7 +126,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] Gets the value of the GsC configuration converted to an object of GsC properties.
      * </summary>
      **/
-		public ObjetGsC Objet => EnObjet();
+		public ObjetGsC? Objet => EnObjet();
 
 		/**
      * <summary>
@@ -157,7 +157,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
           );
         }
 
-        return EnObjet()[Cle];
+        return ObtenirStructure<ObjetGsC>()[Cle];
       }
 
       set {
@@ -169,7 +169,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
           );
         }
 
-        EnObjet()[Cle] = value;
+        ObtenirStructure<ObjetGsC>()[Cle] = value;
       }
     }
 
@@ -197,8 +197,8 @@ namespace GalacticShrine.Modele.Configuration.GsC {
 
         return Type switch {
 
-          TypeValeurGsC.Liste => EnListe()[Index],
-          TypeValeurGsC.Tableau => EnTableau()[Index],
+          TypeValeurGsC.Liste => ObtenirStructure<ListeGsC>()[Index],
+          TypeValeurGsC.Tableau => ObtenirStructure<TableauGsC>()[Index],
           _ => throw new InvalidOperationException(
             message: string.Format(format: "La valeur GsC de type '{0}' ne peut pas être indexée avec un entier.", arg0: Type)
           )
@@ -210,11 +210,11 @@ namespace GalacticShrine.Modele.Configuration.GsC {
         switch(Type) {
 
           case TypeValeurGsC.Liste:
-            EnListe()[Index] = value;
+            ObtenirStructure<ListeGsC>()[Index] = value;
             return;
 
           case TypeValeurGsC.Tableau:
-            EnTableau()[Index] = value;
+            ObtenirStructure<TableauGsC>()[Index] = value;
             return;
 
           default:
@@ -283,7 +283,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] The value of the GsC configuration converted to a list of GsC values.
      * </returns>
      **/
-		public ListeGsC EnListe() => (ListeGsC)Valeur;
+		public ListeGsC? EnListe() => (ListeGsC?)Valeur;
 
 		/**
      * <summary>
@@ -295,7 +295,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] The value of the GsC configuration converted to an array of GsC values.
      * </returns>
      **/
-		public TableauGsC EnTableau() => (TableauGsC)Valeur;
+		public TableauGsC? EnTableau() => (TableauGsC?)Valeur;
 
 		/**
      * <summary>
@@ -307,7 +307,20 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] The value of the GsC configuration converted to an object of GsC properties.
      * </returns>
      **/
-		public ObjetGsC EnObjet() => (ObjetGsC)Valeur;
+		public ObjetGsC? EnObjet() => (ObjetGsC?)Valeur;
+
+		/**
+     * <summary>
+     *   [EN] Retrieves the structure required by an operation on a GsC collection or object.
+     *   [FR] Obtient la structure requise par une opération sur une collection ou un objet GsC.
+     * </summary>
+     * <typeparam name="Structure">[EN] Expected structure type.
+     *                             [FR] Type de structure attendu.</typeparam>
+     * <returns>[EN] The stored structure.
+     *          [FR] La structure stockée.</returns>
+     **/
+		internal Structure ObtenirStructure<Structure>() where Structure : class =>
+      (Structure)(Valeur ?? throw new InvalidOperationException("La valeur GsC ne contient aucune structure."));
 
 		/**
      * <summary>
@@ -435,9 +448,9 @@ namespace GalacticShrine.Modele.Configuration.GsC {
 
       return Type switch {
 
-        TypeValeurGsC.Liste => DepuisListe(EnListe().CloneEnProfondeur()),
-        TypeValeurGsC.Tableau => DepuisTableau(EnTableau().CloneEnProfondeur()),
-        TypeValeurGsC.Objet => DepuisObjet(EnObjet().CloneEnProfondeur()),
+        TypeValeurGsC.Liste => DepuisListe(ObtenirStructure<ListeGsC>().CloneEnProfondeur()),
+        TypeValeurGsC.Tableau => DepuisTableau(ObtenirStructure<TableauGsC>().CloneEnProfondeur()),
+        TypeValeurGsC.Objet => DepuisObjet(ObtenirStructure<ObjetGsC>().CloneEnProfondeur()),
         _ => new ValeurGsC(Type: Type, Valeur: Valeur)
       };
     }

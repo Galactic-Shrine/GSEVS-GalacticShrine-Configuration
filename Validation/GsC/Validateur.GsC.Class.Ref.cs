@@ -51,7 +51,7 @@ namespace GalacticShrine.Configuration.Validation.GsC {
 
       foreach(RegleValidationGsC regle in Schema.Regles) {
 
-        ObjetGsC conteneur = ObtenirConteneur(Donnees: Donnees, Regle: regle, Resultat: resultat);
+        ObjetGsC? conteneur = ObtenirConteneur(Donnees: Donnees, Regle: regle, Resultat: resultat);
 
         if(conteneur == null) {
 
@@ -86,7 +86,7 @@ namespace GalacticShrine.Configuration.Validation.GsC {
       return resultat;
     }
 
-    private static ObjetGsC ObtenirConteneur(DonneesGsC Donnees, RegleValidationGsC Regle, ResultatValidationGsC Resultat) {
+    private static ObjetGsC? ObtenirConteneur(DonneesGsC Donnees, RegleValidationGsC Regle, ResultatValidationGsC Resultat) {
 
       if(string.IsNullOrWhiteSpace(value: Regle.CheminDeSection)) {
 

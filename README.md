@@ -6,7 +6,7 @@ Repository: `GSEVS-GalacticShrine-Configuration`
 
 **English** · [Français](README.fr.md)
 
-![.NET minimum 8](https://img.shields.io/badge/.NET-minimum%208-512BD4) ![Build 1.2.0.132](https://img.shields.io/badge/build-1.2.0.132-6f42c1) [![Contributors](https://img.shields.io/badge/all_contributors-1-orange)](#contributors)
+![.NET minimum 8](https://img.shields.io/badge/.NET-minimum%208-512BD4) ![Build 1.2.1.137](https://img.shields.io/badge/build-1.2.1.137-6f42c1) [![Contributors](https://img.shields.io/badge/all_contributors-1-orange)](#contributors)
 
 ## Overview
 

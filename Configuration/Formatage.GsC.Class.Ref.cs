@@ -227,15 +227,15 @@ namespace GalacticShrine.Configuration.Configuration {
           break;
 
         case TypeValeurGsC.Liste:
-          EcrireListe(Texte: Texte, Liste: Valeur.EnListe(), Niveau: Niveau);
+          EcrireListe(Texte: Texte, Liste: Valeur.ObtenirStructure<ListeGsC>(), Niveau: Niveau);
           break;
 
         case TypeValeurGsC.Tableau:
-          EcrireTableau(Texte: Texte, Tableau: Valeur.EnTableau(), Niveau: Niveau);
+          EcrireTableau(Texte: Texte, Tableau: Valeur.ObtenirStructure<TableauGsC>(), Niveau: Niveau);
           break;
 
         case TypeValeurGsC.Objet:
-          EcrireObjet(Texte: Texte, Objet: Valeur.EnObjet(), Niveau: Niveau);
+          EcrireObjet(Texte: Texte, Objet: Valeur.ObtenirStructure<ObjetGsC>(), Niveau: Niveau);
           break;
       }
     }

@@ -34,7 +34,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
      *   [EN] List of comment lines associated with this property.
      * </summary>
      **/
-    private List<string> Commentaires;
+    private List<string>? Commentaires;
 
     /**
      * <summary>

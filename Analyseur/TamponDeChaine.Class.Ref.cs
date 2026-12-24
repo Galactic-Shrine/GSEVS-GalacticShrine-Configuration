@@ -21,7 +21,7 @@ namespace GalacticShrine.Configuration.Analyseur {
 
   public sealed class TamponDeChaine {
 
-    TextReader SourceDeDonnees;
+    TextReader? SourceDeDonnees;
     List<char> Tampon;
     Plage IndicesDesTampons;
 

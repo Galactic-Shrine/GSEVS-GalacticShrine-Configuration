@@ -38,7 +38,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
 
     private readonly IEqualityComparer<string> RechercherComparer;
 
-    private Propriete DernierAjout;
+    private Propriete? DernierAjout;
 
     /**
      * <summary>
@@ -107,6 +107,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
      *   [EN] key of the property.
      * </param>
      **/
+    [System.Diagnostics.CodeAnalysis.MaybeNull]
     public string this[string NomDeLaCle] {
 
       get {
@@ -353,7 +354,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
      *   [EN] A <see cref="GalacticShrine.Modele.Configuration.Ini.Propriete"/> instance containing information about the key or <c>null</c> if the key was not found.
      * </returns>
      **/
-    public Propriete RechercheParCle(string NomDeLaCle) {
+    public Propriete? RechercheParCle(string NomDeLaCle) {
 
       if(Proprietes.ContainsKey(key: NomDeLaCle))
         return Proprietes[key: NomDeLaCle];
@@ -381,11 +382,11 @@ namespace GalacticShrine.Modele.Configuration.Ini {
 
         Ajouter(Cle: donneesDeCles.Cle);
         this[NomDeLaCle: donneesDeCles.Cle] = donneesDeCles.Valeur;
-        RechercheParCle(NomDeLaCle: donneesDeCles.Cle).Commentaire.AddRange(collection: donneesDeCles.Commentaire);
+        Proprietes[donneesDeCles.Cle].Commentaire.AddRange(collection: donneesDeCles.Commentaire);
       }
     }
 
-    internal Propriete ObtenirLeDernier() => DernierAjout;
+    internal Propriete? ObtenirLeDernier() => DernierAjout;
 
     /**
      * <summary>

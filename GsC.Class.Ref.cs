@@ -58,7 +58,7 @@ namespace GalacticShrine.Configuration {
      *   [EN] The validation schema used to analyze and format GsC data.
      * </summary>
      **/
-		private SchemaGsC SchemaInstance;
+		private SchemaGsC? SchemaInstance;
 
 		/**
      * <summary>
@@ -727,7 +727,7 @@ namespace GalacticShrine.Configuration {
      **/
 		private static void EcrireFichierAtomiquement(string CheminDuFichier, string Contenu) {
 
-      string dossier = Path.GetDirectoryName(path: CheminDuFichier);
+      string? dossier = Path.GetDirectoryName(path: CheminDuFichier);
 
       if(!string.IsNullOrWhiteSpace(value: dossier)) {
 
@@ -827,7 +827,7 @@ namespace GalacticShrine.Configuration {
         return;
       }
 
-      string dossier = Path.GetDirectoryName(path: CheminDuFichier);
+      string? dossier = Path.GetDirectoryName(path: CheminDuFichier);
 
       if(!string.IsNullOrWhiteSpace(value: dossier) && !Directory.Exists(path: dossier)) {
 

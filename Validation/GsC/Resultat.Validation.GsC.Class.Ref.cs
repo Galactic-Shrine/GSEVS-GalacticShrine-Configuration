@@ -23,7 +23,7 @@ namespace GalacticShrine.Configuration.Validation.GsC {
 
     public bool EstValide => Erreurs.Count == 0;
 
-    public ErreurValidationGsC PremiereErreur => Erreurs.Count > 0 ? Erreurs[0] : null;
+    public ErreurValidationGsC? PremiereErreur => Erreurs.Count > 0 ? Erreurs[0] : null;
 
     public void AjouterErreur(ErreurValidationGsC Erreur) {
 

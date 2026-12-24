@@ -115,7 +115,7 @@ namespace GalacticShrine.Configuration.Securite.GsC {
      **/
 		public static string Chiffrer(string ContenuClair, OptionsCryptageGsC Options) {
 
-      VerifierOptions(Options: Options);
+      string MotDePasse = ObtenirMotDePasseValide(Options: Options);
 
       byte[] sel = [];
       byte[] nonce = [];
@@ -131,7 +131,7 @@ namespace GalacticShrine.Configuration.Securite.GsC {
         clair = Encoding.UTF8.GetBytes(s: ContenuClair ?? string.Empty);
         chiffre = new byte[clair.Length];
         tag = new byte[Options.TailleDuTag];
-        cle = DeriverCle(MotDePasse: Options.MotDePasse, Sel: sel, Iterations: Options.Iterations);
+        cle = DeriverCle(MotDePasse: MotDePasse, Sel: sel, Iterations: Options.Iterations);
 
         string selBase64 = Convert.ToBase64String(inArray: sel);
         string nonceBase64 = Convert.ToBase64String(inArray: nonce);
@@ -182,7 +182,7 @@ namespace GalacticShrine.Configuration.Securite.GsC {
      **/
 		public static string Dechiffrer(string ContenuCrypte, OptionsCryptageGsC Options) {
 
-      VerifierOptions(Options: Options);
+      string MotDePasse = ObtenirMotDePasseValide(Options: Options);
 
       if(!EstUnContenuCrypte(Contenu: ContenuCrypte)) {
 
@@ -236,7 +236,7 @@ namespace GalacticShrine.Configuration.Securite.GsC {
 
         chiffre = Convert.FromBase64String(s: LireChamp(Champs: champs, Nom: "DATA"));
         clair = new byte[chiffre.Length];
-        cle = DeriverCle(MotDePasse: Options.MotDePasse, Sel: sel, Iterations: iterations);
+        cle = DeriverCle(MotDePasse: MotDePasse, Sel: sel, Iterations: iterations);
 
         byte[] donneesAssociees = CreerDonneesAssociees(Iterations: iterations, SelBase64: selBase64, NonceBase64: nonceBase64, TailleDuTag: tailleDuTag);
 
@@ -365,7 +365,7 @@ namespace GalacticShrine.Configuration.Securite.GsC {
      **/
 		private static string LireChamp(Dictionary<string, string> Champs, string Nom) {
 
-      if(!Champs.TryGetValue(key: Nom, value: out string valeur)) {
+      if(!Champs.TryGetValue(key: Nom, value: out string? valeur)) {
 
         throw new FormatException(message: string.Format(format: "Le contenu GsCc ne contient pas la métadonnée obligatoire '{0}'.", arg0: Nom));
       }
@@ -503,27 +503,24 @@ namespace GalacticShrine.Configuration.Securite.GsC {
 
 		/**
      * <summary>
-     *   [FR] Vérifie la validité des options de chiffrement GsC spécifiées en s'assurant que les options 
-     *        ne sont pas nulles et que le mot de passe est présent et non vide.<br/>
-     *   [EN] Validates the specified GsC encryption options by ensuring that the options 
-     *        are not null and that the password is present and not empty.
+     *   [EN] Reads and validates the password from the GsC encryption options.
+     *   [FR] Lit et valide le mot de passe des options de chiffrement GsC.
      * </summary>
-     * <param name="Options">
-     *   [FR] Les options de chiffrement GsC à vérifier.<br/>
-     *   [EN] The GsC encryption options to validate.
-     * </param>
+     * <param name="Options">[EN] Encryption options to validate.
+     *                       [FR] Options de chiffrement à valider.</param>
+     * <returns>[EN] The non-empty password.
+     *          [FR] Le mot de passe non vide.</returns>
      **/
-		private static void VerifierOptions(OptionsCryptageGsC Options) {
+		private static string ObtenirMotDePasseValide(OptionsCryptageGsC Options) {
 
-      if(Options == null) {
-
-        throw new ArgumentNullException(paramName: nameof(Options));
-      }
-
-      if(string.IsNullOrWhiteSpace(value: Options.MotDePasse)) {
+      ArgumentNullException.ThrowIfNull(Options);
+      string? MotDePasse = Options.MotDePasse;
+      if(string.IsNullOrWhiteSpace(MotDePasse)) {
 
         throw new InvalidOperationException(message: "Le mot de passe de chiffrement GsC est obligatoire pour lire ou écrire un fichier GsCc.");
       }
+
+      return MotDePasse;
     }
   }
 }

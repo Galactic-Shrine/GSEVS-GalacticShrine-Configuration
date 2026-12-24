@@ -85,7 +85,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
      *        or a <c>null</c> value if the section doesn't exist.
      * </value>
      **/
-    public ProprieteCollection this[string NomDeLaSection] {
+    public ProprieteCollection? this[string NomDeLaSection] {
 
       get {
 
@@ -193,7 +193,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
     *   [EN] An instance of a <see cref="GalacticShrine.Modele.Configuration.Ini.Section"/> class containing the section data for the current INI data.
     * </returns>
     **/
-    public Section RechercheParNom(string NomDeLaSection) {
+    public Section? RechercheParNom(string NomDeLaSection) {
 
       if(Sections.ContainsKey(key: NomDeLaSection))
         return Sections[key: NomDeLaSection];
@@ -212,7 +212,7 @@ namespace GalacticShrine.Modele.Configuration.Ini {
           Ajouter(NomDeLaSection: DonneesDeSectionA_Fusionner.Nom);
         }
 
-        this[NomDeLaSection: DonneesDeSectionA_Fusionner.Nom].Fusionner(ProprieteA_Fusionner: DonneesDeSectionA_Fusionner.Proprietes);
+        Sections[DonneesDeSectionA_Fusionner.Nom].Proprietes.Fusionner(ProprieteA_Fusionner: DonneesDeSectionA_Fusionner.Proprietes);
       }
     }
 

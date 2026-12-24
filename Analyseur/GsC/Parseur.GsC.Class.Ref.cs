@@ -40,7 +40,7 @@ namespace GalacticShrine.Configuration.Analyseur.GsC {
     private readonly string Source;
     private int Position;
 
-    public ParseurGsC(List<JetonGsC> Jetons, SchemaGsC Schema, AnalyseurGsC Configuration, string Source = null) {
+    public ParseurGsC(List<JetonGsC> Jetons, SchemaGsC Schema, AnalyseurGsC Configuration, string? Source = null) {
 
       this.Jetons = Jetons;
       this.Schema = Schema;
@@ -53,7 +53,7 @@ namespace GalacticShrine.Configuration.Analyseur.GsC {
     public DonneesGsC Analyser() {
 
       DonneesGsC donnees = new(SchemaGsCInstance: Schema, ConfigurationGsCInstance: Configuration);
-      SectionGsC sectionActuelle = null;
+      SectionGsC? sectionActuelle;
 
       while(!Verifier(Type: TypeJetonGsC.FinDeFichier)) {
 
@@ -162,7 +162,7 @@ namespace GalacticShrine.Configuration.Analyseur.GsC {
       SectionsEnCours.Add(item: new ContexteSectionGsC(CheminDeSection: CheminDeSection, Section: Section, Colonne: Colonne));
     }
 
-    private SectionGsC SelectionnerSectionPourPropriete(int Colonne) {
+    private SectionGsC? SelectionnerSectionPourPropriete(int Colonne) {
 
       while(SectionsEnCours.Count > 1 && SectionsEnCours[^1].Colonne > Colonne) {
 

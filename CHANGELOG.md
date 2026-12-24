@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+## [1.2.1] - 2026-12-24
+
+### Fixed
+
+- Correct nullable contracts in configuration parsing, INI/GsC models, validation and encryption.
+- Build 1.2.1.137.
+
 ## 2026-12-22 · Source update (1.2.0.132)
 
 Source update on GitHub: [02d61823850f](https://github.com/Galactic-Shrine/GSEVS-GalacticShrine-Configuration/commit/02d61823850fb310efb72c53908dbad16611ffca). This is not a GitHub release.

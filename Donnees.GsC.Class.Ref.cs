@@ -109,7 +109,7 @@ namespace GalacticShrine.Configuration {
      *   [EN] Analysis configuration for GsC data. If null, a default configuration will be used.
      * </param>
      **/
-		public DonneesGsC(SchemaGsC SchemaGsCInstance = null, AnalyseurGsC ConfigurationGsCInstance = null) {
+		public DonneesGsC(SchemaGsC? SchemaGsCInstance = null, AnalyseurGsC? ConfigurationGsCInstance = null) {
 
       Schema = (SchemaGsCInstance ?? new SchemaGsC()).CloneEnProfondeur();
       Configuration = (ConfigurationGsCInstance ?? new AnalyseurGsC()).CloneEnProfondeur();
@@ -187,7 +187,7 @@ namespace GalacticShrine.Configuration {
         return;
       }
 
-      if(SectionsParNom.TryGetValue(key: Section.Nom, value: out SectionGsC sectionExistante) && Sections.Contains(item: sectionExistante)) {
+      if(SectionsParNom.TryGetValue(key: Section.Nom, value: out SectionGsC? sectionExistante) && Sections.Contains(item: sectionExistante)) {
 
         if(!Remplacer) {
 
@@ -382,7 +382,7 @@ namespace GalacticShrine.Configuration {
      **/
 		private SectionGsC ObtenirOuCreerSectionRacine(string NomDeLaSection) {
 
-      if(SectionsParNom.TryGetValue(key: NomDeLaSection, value: out SectionGsC sectionExistante) && Sections.Contains(item: sectionExistante)) {
+      if(SectionsParNom.TryGetValue(key: NomDeLaSection, value: out SectionGsC? sectionExistante) && Sections.Contains(item: sectionExistante)) {
 
         return sectionExistante;
       }

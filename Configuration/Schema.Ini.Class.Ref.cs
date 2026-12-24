@@ -33,7 +33,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *   [EN] Section start string
      * </summary>
      **/
-    private string ChaineDeDebutDeSection          = "[";
+    private string? ChaineDeDebutDeSection          = "[";
 
     /**
      * <summary>
@@ -41,7 +41,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *   [EN] Section end string
      * </summary>
      **/
-    private string ChaineDeFinDeSection            = "]";
+    private string? ChaineDeFinDeSection            = "]";
 
     /**
      * <summary>
@@ -49,7 +49,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *   [EN] Property attribution string
      * </summary>
      **/
-    private string ChaineDattributionDesProprietes = "=";
+    private string? ChaineDattributionDesProprietes = "=";
 
     /**
      * <summary>
@@ -57,7 +57,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *   [EN] Comment attribution string
      * </summary>
      **/
-    private string ChaineDattributionDuCommentaire = ";";
+    private string? ChaineDattributionDuCommentaire = ";";
 
     /**
      * <summary>
@@ -93,6 +93,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *        The returned channel will also be muted
      * </remarks>
      **/
+    [System.Diagnostics.CodeAnalysis.AllowNull]
     public string DebutDeSection {
 
       get => string.IsNullOrWhiteSpace(value: ChaineDeDebutDeSection) ? "[" : ChaineDeDebutDeSection;
@@ -111,6 +112,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *        The returned channel will also be muted
      * </remarks>
      **/
+    [System.Diagnostics.CodeAnalysis.AllowNull]
     public string FinDeSection {
 
       get => string.IsNullOrWhiteSpace(value: ChaineDeFinDeSection) ? "]" : ChaineDeFinDeSection;
@@ -129,6 +131,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *        The returned channel will also be muted
      * </remarks>
      **/
+    [System.Diagnostics.CodeAnalysis.AllowNull]
     public string AttributionDePropriete {
 
       get => string.IsNullOrWhiteSpace(value: ChaineDattributionDesProprietes) ? "=" : ChaineDattributionDesProprietes;
@@ -149,6 +152,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *        The returned channel will also be cut.
      * </remarks>
      **/
+    [System.Diagnostics.CodeAnalysis.AllowNull]
     public string AttributionDuCommentaire {
 
       get => string.IsNullOrWhiteSpace(value: ChaineDattributionDuCommentaire) ? ";" : ChaineDattributionDuCommentaire;

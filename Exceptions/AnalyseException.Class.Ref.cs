@@ -33,7 +33,7 @@ namespace GalacticShrine.Exceptions.Configuration {
      *   [EN] The version of the library where the error occurred.
      * </summary>
      **/
-		public Version VersionLib { get;}
+		public Version? VersionLib { get;}
 
 		/**
      * <summary>
@@ -79,7 +79,7 @@ namespace GalacticShrine.Exceptions.Configuration {
      *   [EN] The inner exception that caused the error, if available.
      * </param>
      **/
-		public AnalyseException(string Message, System.Exception ExceptionInterne) : this(Message: Message, NumeroDeLigne: 0, ContenuDeLigne: string.Empty, ExceptionInterne: ExceptionInterne) { }
+		public AnalyseException(string Message, System.Exception? ExceptionInterne) : this(Message: Message, NumeroDeLigne: 0, ContenuDeLigne: string.Empty, ExceptionInterne: ExceptionInterne) { }
 
 		/**
      * <summary>
@@ -127,7 +127,7 @@ namespace GalacticShrine.Exceptions.Configuration {
      *   [EN] The inner exception that caused the error, if available.
      * </param>
      **/
-		public AnalyseException(string Message, uint NumeroDeLigne, string ContenuDeLigne, System.Exception ExceptionInterne) : base(message: $"{Message} {Resources.ContexteAnalyseLigne} {NumeroDeLigne} {Resources.ContexteAnalyseValeur} '{ContenuDeLigne}'", innerException: ExceptionInterne) {//Resources.MessageExceptionErreurAnalyse,
+		public AnalyseException(string Message, uint NumeroDeLigne, string ContenuDeLigne, System.Exception? ExceptionInterne) : base(message: $"{Message} {Resources.ContexteAnalyseLigne} {NumeroDeLigne} {Resources.ContexteAnalyseValeur} '{ContenuDeLigne}'", innerException: ExceptionInterne) {//Resources.MessageExceptionErreurAnalyse,
 
       VersionLib = ObtenirLaVersionDeL_Assemblage();
       NumeroDeLaLigne = NumeroDeLigne;
@@ -144,6 +144,6 @@ namespace GalacticShrine.Exceptions.Configuration {
      *   [EN] The version of the assembly.
      * </returns>
      **/
-		private Version ObtenirLaVersionDeL_Assemblage() => Assembly.GetExecutingAssembly().GetName().Version;
+		private Version? ObtenirLaVersionDeL_Assemblage() => Assembly.GetExecutingAssembly().GetName().Version;
   }
 }

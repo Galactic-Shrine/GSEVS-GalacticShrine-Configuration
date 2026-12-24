@@ -84,7 +84,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      *   [EN] Equality comparer for property keys. If null, the default comparer is used.
      * </param>
      **/
-		public ObjetGsC(ObjetGsC ObjetGsCInstance, IEqualityComparer<string> RechercherComparer = null) 
+		public ObjetGsC(ObjetGsC ObjetGsCInstance, IEqualityComparer<string>? RechercherComparer = null) 
       : this(RechercherComparer: RechercherComparer ?? StringComparer.Ordinal) {
 
       foreach(ProprieteGsC propriete in ObjetGsCInstance.Proprietes) {
@@ -150,7 +150,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
      **/
 		public void Ajouter(ProprieteGsC Propriete, bool Remplacer = true) {
 
-      if(ProprietesParCle.TryGetValue(key: Propriete.Cle, value: out ProprieteGsC proprieteExistante)) {
+      if(ProprietesParCle.TryGetValue(key: Propriete.Cle, value: out ProprieteGsC? proprieteExistante)) {
 
         if(!Remplacer) {
 
@@ -277,12 +277,12 @@ namespace GalacticShrine.Modele.Configuration.GsC {
 
         case TypeValeurGsC.Objet:
 
-          Valeur.EnObjet().Effacer(Effacement: Effacement.Commentaires);
+          Valeur.ObtenirStructure<ObjetGsC>().Effacer(Effacement: Effacement.Commentaires);
           break;
 
         case TypeValeurGsC.Liste:
 
-          foreach(ValeurGsC valeur in Valeur.EnListe()) {
+          foreach(ValeurGsC valeur in Valeur.ObtenirStructure<ListeGsC>()) {
 
             EffacerCommentairesDansValeur(Valeur: valeur);
           }
@@ -290,7 +290,7 @@ namespace GalacticShrine.Modele.Configuration.GsC {
 
         case TypeValeurGsC.Tableau:
 
-          foreach(ValeurGsC valeur in Valeur.EnTableau()) {
+          foreach(ValeurGsC valeur in Valeur.ObtenirStructure<TableauGsC>()) {
 
             EffacerCommentairesDansValeur(Valeur: valeur);
           }

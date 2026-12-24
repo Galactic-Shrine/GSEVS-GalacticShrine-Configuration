@@ -39,7 +39,7 @@ namespace GalacticShrine.Configuration.Configuration {
      *   [EN] The password used for encrypting and decrypting GsCc files.
      * </summary>
      **/
-		public string MotDePasse { get; set; }
+		public string? MotDePasse { get; set; }
 
 		/**
      * <summary>
